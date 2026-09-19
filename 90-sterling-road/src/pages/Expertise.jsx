@@ -17,10 +17,11 @@ const icons = {
   Zap,
   ChartNoAxesCombined,
 };
+import  expertiseimg  from "../Images/expertiseimg.avif";
 export default function Expertise() {
   return (
     <main className="pt-20">
-      <section className="bg-sand py-24">
+      <section className="bg-blue-100 py-24">
         <div className="container-page">
           <div className="eyebrow">Nos domaines d’expertise</div>
           <h1 className="max-w-4xl text-5xl font-semibold leading-tight sm:text-6xl">
@@ -62,16 +63,17 @@ export default function Expertise() {
           })}
         </div>
       </section>
-      <section className="bg-ink py-24 text-white">
+      <section className="bg-blue-100 py-24 text-white">
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
           <SectionHeading
             eyebrow="Gestion de projets"
             title="Une approche orientée qualité, KPI, SLA et amélioration continue."
             text="Le dossier décrit un bureau de gestion de programme chargé de mobiliser les bonnes compétences, d’optimiser les coûts, de suivre les indicateurs et de garantir la satisfaction client."
+            className="text-white"
           />
           <img
             className="aspect-[4/3] rounded-3xl object-cover"
-            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85"
+            src={expertiseimg}
             alt="Gestion de projet"
           />
         </div>

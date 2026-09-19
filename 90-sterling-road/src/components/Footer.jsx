@@ -1,18 +1,18 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BriefcaseBusiness, Mail, MapPin } from "lucide-react";
+import logo from "../Images/logo90Sterling.png";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
+    <footer className="bg-[#0b1727] text-white">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <div className="mb-5 flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold font-black text-ink">
-              90
-            </span>
-            <span className="font-bold tracking-[0.15em]">
-              STERLING ROAD INC.
-            </span>
+            <img
+              src={logo}
+              alt="90 Sterling Road"
+              className="h-12 w-auto object-contain sm:h-14"
+            />
           </div>
           <p className="max-w-sm text-sm leading-7 text-white/60">
             Construire aujourd’hui les infrastructures, les technologies et les

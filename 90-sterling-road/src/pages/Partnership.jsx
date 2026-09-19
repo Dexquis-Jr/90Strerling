@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading";
 import { partners } from "../data/siteData";
+import partenaire from "../Images/partenaire.avif"
 export default function Partnership() {
   return (
     <main className="pt-20">
@@ -18,7 +19,7 @@ export default function Partnership() {
             </p>
           </div>
           <img
-            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+            src={partenaire}
             alt="Partenariat professionnel"
             className="aspect-[4/3] rounded-3xl object-cover"
           />

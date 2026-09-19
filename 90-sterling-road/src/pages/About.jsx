@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading";
 import { principles } from "../data/siteData";
+import SterlingWord from "../Images/SterlingWord.png";
 
 export default function About() {
   return (
@@ -19,7 +20,7 @@ export default function About() {
             </p>
           </div>
           <img
-            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
+            src={SterlingWord}
             alt="Bâtiment moderne"
             className="aspect-[4/3] rounded-3xl object-cover"
           />

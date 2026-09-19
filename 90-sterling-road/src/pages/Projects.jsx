@@ -1,8 +1,74 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import { projects } from "../data/siteData";
+
+function ProjectImageSlider({ images, title }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const hasMultipleImages = images.length > 1;
+
+  useEffect(() => {
+    if (!hasMultipleImages) return;
+
+    const intervalId = setInterval(() => {
+      setCurrentIndex((index) => (index === images.length - 1 ? 0 : index + 1));
+    }, 3000);
+
+    return () => clearInterval(intervalId);
+  }, [hasMultipleImages, images.length]);
+
+  const previous = () => {
+    setCurrentIndex((index) => (index === 0 ? images.length - 1 : index - 1));
+  };
+
+  const next = () => {
+    setCurrentIndex((index) => (index === images.length - 1 ? 0 : index + 1));
+  };
+
+  return (
+    <div className="relative">
+      <img
+        src={images[currentIndex]}
+        alt={title}
+        className="aspect-[4/3] w-full object-cover  transition duration-700 ease-in-out hover:grayscale-0"
+      />
+
+      {hasMultipleImages && (
+        <>
+          <button
+            type="button"
+            onClick={previous}
+            className="absolute left-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full border border-white/70 bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60"
+            aria-label="Image précédente"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full border border-white/70 bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60"
+            aria-label="Image suivante"
+          >
+            <ChevronRight size={16} />
+          </button>
+          <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2">
+            {images.map((_, index) => (
+              <button
+                key={`${title}-${index}`}
+                type="button"
+                onClick={() => setCurrentIndex(index)}
+                className={`h-2.5 w-2.5 rounded-full transition ${currentIndex === index ? "bg-gold" : "bg-white/60"}`}
+                aria-label={`Afficher l’image ${index + 1}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function Projects() {
   const [filter, setFilter] = useState("Tous");
   const filters = ["Tous", ...new Set(projects.map((p) => p.category))];
@@ -10,6 +76,7 @@ export default function Projects() {
     filter === "Tous"
       ? projects
       : projects.filter((p) => p.category === filter);
+
   return (
     <main className="pt-20">
       <section className="bg-ink py-24 text-white">
@@ -42,8 +109,9 @@ export default function Projects() {
               </button>
             ))}
           </div>
+
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((p, i) => (
+            {visible.map((p) => (
               <motion.article
                 layout
                 key={p.title}
@@ -51,11 +119,11 @@ export default function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 className="overflow-hidden rounded-3xl border border-slate-200 bg-white"
               >
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  className="aspect-[4/3] w-full object-cover grayscale transition duration-500 hover:grayscale-0"
+                <ProjectImageSlider
+                  images={p.images ?? [p.image]}
+                  title={p.title}
                 />
+
                 <div className="p-6">
                   <span className="rounded-full bg-sand px-3 py-1 text-xs font-bold text-ink">
                     {p.category}
