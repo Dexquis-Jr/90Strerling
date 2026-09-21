@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
-import { projects } from "../data/siteData";
+import { useLanguage } from "../context/LanguageContext";
+import { uiTranslations } from "../i18n/translations";
+import { getSiteContent } from "../data/siteData";
 
 function ProjectImageSlider({ images, title }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const hasMultipleImages = images.length > 1;
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (!hasMultipleImages) return;
@@ -27,12 +30,26 @@ function ProjectImageSlider({ images, title }) {
   };
 
   return (
-    <div className="relative">
-      <img
-        src={images[currentIndex]}
-        alt={title}
-        className="aspect-[4/3] w-full object-cover  transition duration-700 ease-in-out hover:grayscale-0"
-      />
+    <div className="relative overflow-hidden">
+      <AnimatePresence mode="wait">
+        <motion.img
+          key={`${title}-${currentIndex}`}
+          src={images[currentIndex]}
+          alt={title}
+          id={title}
+          initial={shouldReduceMotion ? false : { opacity: 0, x: 80 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
+          exit={shouldReduceMotion ? undefined : { opacity: 0, x: -80 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          drag={hasMultipleImages ? "x" : false}
+          dragConstraints={{ left: 0, right: 0 }}
+          onDragEnd={(_, info) => {
+            if (info.offset.x < -70) next();
+            if (info.offset.x > 70) previous();
+          }}
+          className="aspect-[4/3] w-full object-cover transition duration-700 ease-in-out hover:grayscale-0"
+        />
+      </AnimatePresence>
 
       {hasMultipleImages && (
         <>
@@ -70,10 +87,19 @@ function ProjectImageSlider({ images, title }) {
 }
 
 export default function Projects() {
-  const [filter, setFilter] = useState("Tous");
-  const filters = ["Tous", ...new Set(projects.map((p) => p.category))];
+  const { language } = useLanguage();
+  const copy = uiTranslations[language].projectsPage;
+  const { projects } = getSiteContent(language);
+  const defaultFilter = language === "fr" ? "Tous" : "All";
+  const [filter, setFilter] = useState(defaultFilter);
+
+  useEffect(() => {
+    setFilter(defaultFilter);
+  }, [language, defaultFilter]);
+
+  const filters = [defaultFilter, ...new Set(projects.map((p) => p.category))];
   const visible =
-    filter === "Tous"
+    filter === defaultFilter
       ? projects
       : projects.filter((p) => p.category === filter);
 
@@ -81,22 +107,21 @@ export default function Projects() {
     <main className="pt-20">
       <section className="bg-ink py-24 text-white">
         <div className="container-page">
-          <div className="eyebrow">Nos réalisations</div>
+          <div className="eyebrow">{copy.eyebrow}</div>
           <h1 className="max-w-4xl text-5xl font-semibold leading-tight sm:text-6xl">
-            Des projets qui relient les communautés aux opportunités.
+            {copy.title}
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-white/65">
-            Découvrez une sélection de projets présentés dans le dossier
-            institutionnel de 90 Sterling Road Inc.
+            {copy.text}
           </p>
         </div>
       </section>
       <section className="py-24">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Portfolio"
-            title="Projets de référence"
-            text="Filtrez les projets par domaine d’intervention."
+            eyebrow={copy.portfolio}
+            title={copy.portfolioTitle}
+            text={copy.portfolioText}
           />
           <div className="mt-10 flex flex-wrap gap-3">
             {filters.map((f) => (
@@ -111,12 +136,14 @@ export default function Projects() {
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((p) => (
+            {visible.map((p, index) => (
               <motion.article
                 layout
                 key={p.title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.06, duration: 0.55 }}
+                whileHover={{ y: -8, scale: 1.01 }}
                 className="overflow-hidden rounded-3xl border border-slate-200 bg-white"
               >
                 <ProjectImageSlider

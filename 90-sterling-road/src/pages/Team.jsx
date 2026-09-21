@@ -1,29 +1,32 @@
 import { motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading";
-import { leaders } from "../data/siteData";
+import { useLanguage } from "../context/LanguageContext";
+import { uiTranslations } from "../i18n/translations";
+import { getSiteContent } from "../data/siteData";
+
 export default function Team() {
+  const { language } = useLanguage();
+  const copy = uiTranslations[language].teamPage;
+  const { leaders } = getSiteContent(language);
+
   return (
     <main className="pt-20">
       <section className="bg-sand py-24">
         <div className="container-page">
-          <div className="eyebrow">La team de gestion</div>
+          <div className="eyebrow">{copy.eyebrow}</div>
           <h1 className="max-w-4xl text-5xl font-semibold leading-tight sm:text-6xl">
-            Des profils complémentaires pour relever les défis les plus
-            complexes.
+            {copy.title}
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600">
-            Le dossier présente une équipe internationale réunissant des
-            compétences en construction, finance, conformité, technologie,
-            énergie et développement de projets.
+            {copy.text}
           </p>
         </div>
       </section>
       <section className="py-24">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Leadership"
-            title="Une équipe au service de l’exécution."
-            text="Les profils ci-dessous sont présentés selon les fonctions et descriptions disponibles dans le document fourni."
+            eyebrow={copy.leadership}
+            title={copy.leadershipTitle}
           />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {leaders.map((leader, i) => (

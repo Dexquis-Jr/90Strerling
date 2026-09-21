@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import { LanguageProvider } from "./context/LanguageContext";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Expertise from "./pages/Expertise";
@@ -12,7 +13,7 @@ import Contact from "./pages/Contact";
 
 export default function App() {
   return (
-    <>
+    <LanguageProvider>
       <ScrollToTop />
       <Navbar />
       <Routes>
@@ -26,6 +27,6 @@ export default function App() {
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
-    </>
+    </LanguageProvider>
   );
 }

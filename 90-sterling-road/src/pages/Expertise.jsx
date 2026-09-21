@@ -8,7 +8,10 @@ import {
   ChartNoAxesCombined,
 } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
-import { expertise } from "../data/siteData";
+import { useLanguage } from "../context/LanguageContext";
+import { uiTranslations } from "../i18n/translations";
+import { getSiteContent } from "../data/siteData";
+
 const icons = {
   Building2,
   Cpu,
@@ -17,19 +20,23 @@ const icons = {
   Zap,
   ChartNoAxesCombined,
 };
-import  expertiseimg  from "../Images/expertiseimg.avif";
+import expertiseimg from "../Images/expertiseimg.avif";
+
 export default function Expertise() {
+  const { language } = useLanguage();
+  const copy = uiTranslations[language].expertisePage;
+  const { expertise } = getSiteContent(language);
+
   return (
     <main className="pt-20">
       <section className="bg-blue-100 py-24">
         <div className="container-page">
-          <div className="eyebrow">Nos domaines d’expertise</div>
+          <div className="eyebrow">{copy.eyebrow}</div>
           <h1 className="max-w-4xl text-5xl font-semibold leading-tight sm:text-6xl">
-            Des compétences intégrées pour des projets à fort impact.
+            {copy.title}
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600">
-            De la conception à l’exploitation, nous réunissons les capacités
-            nécessaires pour accompagner les projets complexes.
+            {copy.text}
           </p>
         </div>
       </section>
@@ -66,15 +73,15 @@ export default function Expertise() {
       <section className="bg-blue-100 py-24 text-white">
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
           <SectionHeading
-            eyebrow="Gestion de projets"
-            title="Une approche orientée qualité, KPI, SLA et amélioration continue."
-            text="Le dossier décrit un bureau de gestion de programme chargé de mobiliser les bonnes compétences, d’optimiser les coûts, de suivre les indicateurs et de garantir la satisfaction client."
+            eyebrow={copy.management}
+            title={copy.managementTitle}
+            text={copy.managementText}
             className="text-white"
           />
           <img
             className="aspect-[4/3] rounded-3xl object-cover"
             src={expertiseimg}
-            alt="Gestion de projet"
+            alt={language === "fr" ? "Gestion de projet" : "Project management"}
           />
         </div>
       </section>

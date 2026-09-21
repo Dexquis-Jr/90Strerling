@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
+import { useLanguage } from "../context/LanguageContext";
+import { uiTranslations } from "../i18n/translations";
+
 export default function Contact() {
+  const { language } = useLanguage();
+  const copy = uiTranslations[language].contactPage;
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -14,17 +19,17 @@ export default function Contact() {
     e.preventDefault();
     setSent(true);
   };
+
   return (
     <main className="pt-20">
       <section className="bg-sand py-24">
         <div className="container-page">
-          <div className="eyebrow">Contact</div>
+          <div className="eyebrow">{copy.eyebrow}</div>
           <h1 className="max-w-4xl text-5xl font-semibold leading-tight sm:text-6xl">
-            Parlons de votre prochain projet.
+            {copy.title}
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600">
-            Présentez-nous votre besoin. Notre équipe pourra étudier le
-            contexte, les objectifs et les prochaines étapes.
+            {copy.text}
           </p>
         </div>
       </section>
@@ -32,9 +37,9 @@ export default function Contact() {
         <div className="container-page grid gap-14 lg:grid-cols-[.8fr_1.2fr]">
           <div>
             <SectionHeading
-              eyebrow="Nous écrire"
-              title="Construisons une relation durable."
-              text="Utilisez le formulaire pour préparer une première prise de contact."
+              eyebrow={copy.writeUs}
+              title={copy.writeUsTitle}
+              text={copy.writeUsText}
             />
             <div className="mt-10 space-y-5 text-sm text-slate-600">
               <p className="flex gap-3">
@@ -43,11 +48,15 @@ export default function Contact() {
               </p>
               <p className="flex gap-3">
                 <Phone className="text-gold" />
-                Coordonnées à confirmer par l’entreprise
+                {language === "fr"
+                  ? "Coordonnées à confirmer par l’entreprise"
+                  : "Company contact details to be confirmed"}
               </p>
               <p className="flex gap-3">
                 <MapPin className="text-gold" />
-                Présence internationale
+                {language === "fr"
+                  ? "Présence internationale"
+                  : "International presence"}
               </p>
             </div>
           </div>
@@ -60,25 +69,23 @@ export default function Contact() {
                 <div className="grid h-16 w-16 place-items-center rounded-full bg-gold text-ink">
                   <Send />
                 </div>
-                <h2 className="mt-6 text-2xl font-bold">Message préparé</h2>
+                <h2 className="mt-6 text-2xl font-bold">{copy.prepared}</h2>
                 <p className="mt-3 max-w-sm text-sm leading-7 text-white/60">
-                  La démonstration du formulaire est terminée. Connectez-le à
-                  votre service backend ou à un outil d’envoi pour une
-                  utilisation réelle.
+                  {copy.preparedText}
                 </p>
                 <button
                   type="button"
                   onClick={() => setSent(false)}
                   className="button-primary mt-7"
                 >
-                  Nouveau message
+                  {copy.newMessage}
                 </button>
               </div>
             ) : (
               <>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <label className="text-sm font-bold">
-                    Nom complet
+                    {copy.fullName}
                     <input
                       required
                       name="name"
@@ -88,7 +95,7 @@ export default function Contact() {
                     />
                   </label>
                   <label className="text-sm font-bold">
-                    Email
+                    {copy.email}
                     <input
                       required
                       type="email"
@@ -100,7 +107,7 @@ export default function Contact() {
                   </label>
                 </div>
                 <label className="mt-5 block text-sm font-bold">
-                  Sujet
+                  {copy.subject}
                   <input
                     required
                     name="subject"
@@ -110,7 +117,7 @@ export default function Contact() {
                   />
                 </label>
                 <label className="mt-5 block text-sm font-bold">
-                  Votre message
+                  {copy.message}
                   <textarea
                     required
                     rows="6"
@@ -121,7 +128,7 @@ export default function Contact() {
                   />
                 </label>
                 <button className="button-primary mt-6" type="submit">
-                  Envoyer le message <Send size={16} />
+                  {copy.sendMessage} <Send size={16} />
                 </button>
               </>
             )}

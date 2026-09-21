@@ -1,18 +1,22 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { blurReveal } from "../animations/variants";
 
 export default function SectionHeading({
   eyebrow,
   title,
   text,
   center = false,
+  className = "",
 }) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      variants={blurReveal}
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView={shouldReduceMotion ? undefined : "visible"}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7 }}
-      className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}
+      className={`${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${className}`.trim()}
     >
       <div className={`eyebrow ${center ? "justify-center" : ""}`}>
         {eyebrow}

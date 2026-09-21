@@ -1,27 +1,31 @@
 import { motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading";
-import { principles } from "../data/siteData";
+import { useLanguage } from "../context/LanguageContext";
+import { uiTranslations } from "../i18n/translations";
+import { getSiteContent } from "../data/siteData";
 import SterlingWord from "../Images/SterlingWord.png";
 
 export default function About() {
+  const { language } = useLanguage();
+  const copy = uiTranslations[language].about;
+  const { principles } = getSiteContent(language);
+
   return (
     <main className="pt-20">
       <section className="bg-ink py-24 text-white">
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <div className="eyebrow">Qui sommes-nous ?</div>
+            <div className="eyebrow">{copy.eyebrow}</div>
             <h1 className="text-5xl font-semibold leading-tight sm:text-6xl">
-              Une vision mondiale. Un engagement local.
+              {copy.title}
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-white/65">
-              90 Sterling Road Inc. se présente comme une multinationale active
-              dans la construction, les infrastructures, les technologies et le
-              développement mondial.
+              {copy.text}
             </p>
           </div>
           <img
             src={SterlingWord}
-            alt="Bâtiment moderne"
+            alt={language === "fr" ? "Bâtiment moderne" : "Modern building"}
             className="aspect-[4/3] rounded-3xl object-cover"
           />
         </div>
@@ -29,25 +33,25 @@ export default function About() {
       <section className="py-24">
         <div className="container-page grid gap-16 lg:grid-cols-2">
           <SectionHeading
-            eyebrow="Notre identité"
-            title="Une organisation indépendante engagée envers la qualité et les résultats supérieurs."
-            text="Le dossier présente 90 Sterling Road Inc. comme une organisation de construction indépendante, dotée d’une culture de transparence, d’intégrité, d’expertise et de collaboration."
+            eyebrow={copy.identity}
+            title={copy.identityTitle}
+            text={copy.identityText}
           />
           <div className="space-y-8 text-base leading-8 text-slate-600">
             <p>
-              Notre capacité repose sur une combinaison de compétences en
-              architecture, ingénierie, construction, gestion d’actifs, énergie,
-              technologie et développement de projets.
+              {language === "fr"
+                ? "Notre capacité repose sur une combinaison de compétences en architecture, ingénierie, construction, gestion d’actifs, énergie, technologie et développement de projets."
+                : "Our capacity is built on a combination of skills in architecture, engineering, construction, asset management, energy, technology and project development."}
             </p>
             <p>
-              Nous travaillons à proposer des solutions sur mesure pour répondre
-              aux défis complexes des clients, des gouvernements et des
-              communautés.
+              {language === "fr"
+                ? "Nous travaillons à proposer des solutions sur mesure pour répondre aux défis complexes des clients, des gouvernements et des communautés."
+                : "We work to provide tailored solutions to the complex challenges faced by clients, governments and communities."}
             </p>
             <p>
-              Notre vision pour l’Afrique est liée à l’amélioration des
-              infrastructures, à la création d’emplois, à l’accès aux services
-              essentiels et à la croissance économique durable.
+              {language === "fr"
+                ? "Notre vision pour l’Afrique est liée à l’amélioration des infrastructures, à la création d’emplois, à l’accès aux services essentiels et à la croissance économique durable."
+                : "Our vision for Africa is linked to improved infrastructure, job creation, access to essential services and sustainable economic growth."}
             </p>
           </div>
         </div>
@@ -55,8 +59,8 @@ export default function About() {
       <section className="bg-sand py-24">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Notre méthode"
-            title="Cinq règles simples pour conduire chaque initiative."
+            eyebrow={copy.method}
+            title={copy.methodTitle}
             center
           />
           <div className="mt-14 grid gap-5 md:grid-cols-5">
