@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
@@ -28,6 +30,8 @@ import { uiTranslations } from "../i18n/translations";
 import { getSiteContent } from "../data/siteData";
 import logo from "../Images/logo90Sterling.png";
 import imghome from "../Images/imghome.avif";
+import potologo from "../Images/travail/potologo.jpeg";
+import menwork from "../Images/travail/menwork.jpeg";
 
 export default function Home() {
   const shouldReduceMotion = useReducedMotion();
@@ -37,128 +41,238 @@ export default function Home() {
   const copy = uiTranslations[language].home;
   const { principles, expertise, projects } = getSiteContent(language);
 
+  const slides = [
+    {
+      image: potologo,
+      eyebrow: language === "fr" ? "Projets premium" : "Premium projects",
+      title:
+        language === "fr"
+          ? "Des espaces conçus pour inspirer"
+          : "Spaces designed to inspire",
+      text:
+        language === "fr"
+          ? "Des réalisations pensées pour allier élégance, fonctionnalité et durabilité."
+          : "Thoughtful creations blending elegance, functionality, and lasting value.",
+    },
+    {
+      image: menwork,
+      eyebrow: language === "fr" ? "Équipe & expertise" : "Team & expertise",
+      title:
+        language === "fr"
+          ? "Une maîtrise d’œuvre au service de vos ambitions"
+          : "Execution excellence driven by your vision",
+      text:
+        language === "fr"
+          ? "Une coordination précise, un savoir-faire rigoureux et une vision 360° sur chaque étape."
+          : "Precise coordination, disciplined craftsmanship, and a 360° perspective at every stage.",
+    },
+    {
+      image: imghome,
+      eyebrow: language === "fr" ? "Vision globale" : "Complete vision",
+      title:
+        language === "fr"
+          ? "Le luxe discret au cœur du projet"
+          : "Quiet luxury at the heart of every project",
+      text:
+        language === "fr"
+          ? "Du concept à la livraison, chaque détail est pensé pour refléter votre style unique."
+          : "From concept to delivery, every detail is shaped to reflect your unique style.",
+    },
+  ];
+
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    if (shouldReduceMotion) return undefined;
+
+    const timer = window.setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, [shouldReduceMotion, slides.length]);
+
   return (
     <main>
-      <section className="relative overflow-hidden bg-[#0b1727] pt-32 text-white">
+      <section className="relative isolate overflow-hidden bg-[#0b1727] text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(200,154,69,.25),transparent_35%),linear-gradient(120deg,rgba(11,23,39,.98),rgba(17,31,48,.88))]" />
-        <div className="container-page relative grid min-h-[720px] items-center gap-16 py-20 lg:grid-cols-[1.1fr_.9fr]">
-          <motion.div
-            variants={fadeUp}
-            initial={shouldReduceMotion ? false : "hidden"}
-            animate={shouldReduceMotion ? undefined : "visible"}
-          >
-            <motion.div>
-              <div className="eyebrow">{copy.eyebrow}</div>
-            </motion.div>
-            <motion.h1
-              variants={fadeUpDelayed}
-              className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
-            >
-              {copy.title}
-            </motion.h1>
-            <motion.p
-              variants={fadeUpDelayed}
-              className="mt-8 max-w-xl text-lg leading-8 text-white/65"
-            >
-              {copy.text}
-            </motion.p>
-            <motion.div
-              variants={staggerContainer}
-              initial={shouldReduceMotion ? false : "hidden"}
-              animate={shouldReduceMotion ? undefined : "visible"}
-              className="mt-10 flex flex-wrap gap-4"
-            >
-              <motion.div
-                variants={fadeUpDelayed}
-                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-              >
-                <Link to="/expertise" className="button-primary">
-                  <span>{copy.ctaPrimary}</span>
-                  <motion.span
-                    whileHover={shouldReduceMotion ? undefined : { x: 5 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <ArrowUpRight size={17} />
-                  </motion.span>
-                </Link>
-              </motion.div>
-              <motion.div
-                variants={fadeUpDelayed}
-                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-              >
-                <Link
-                  to="/projects"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-gold hover:text-gold"
-                >
-                  <span>{copy.ctaSecondary}</span>
-                  <motion.span
-                    whileHover={shouldReduceMotion ? undefined : { x: 5 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <ArrowDownRight size={17} />
-                  </motion.span>
-                </Link>
-              </motion.div>
-            </motion.div>
-            <motion.div
-              variants={staggerContainer}
-              initial={shouldReduceMotion ? false : "hidden"}
-              animate={shouldReduceMotion ? undefined : "visible"}
-              className="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-6"
-            >
-              <motion.div variants={staggerItem}>
-                <p className="text-3xl font-bold text-gold">20+</p>
-                <p className="mt-1 text-xs text-white/50">{copy.statYears}</p>
-              </motion.div>
-              <motion.div variants={staggerItem}>
-                <p className="text-3xl font-bold text-gold">5</p>
-                <p className="mt-1 text-xs text-white/50">
-                  {copy.statPrinciples}
-                </p>
-              </motion.div>
-              <motion.div variants={staggerItem}>
-                <p className="text-3xl font-bold text-gold">360°</p>
-                <p className="mt-1 text-xs text-white/50">{copy.statVision}</p>
-              </motion.div>
-            </motion.div>
-          </motion.div>
+        <div className="relative min-h-[820px]">
+          <div className="absolute inset-0">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={slides[currentSlide].image}
+                src={slides[currentSlide].image}
+                alt={slides[currentSlide].title}
+                initial={{ opacity: 0, scale: 1.08 }}
+                animate={{ opacity: 1, scale: 1.02 }}
+                exit={{ opacity: 0, scale: 1.06 }}
+                transition={{ duration: 0.9, ease: "easeInOut" }}
+                className="h-full w-full object-cover"
+              />
+            </AnimatePresence>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071926]/90 via-[#071926]/55 to-[#071926]/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071926] via-[#071926]/20 to-transparent" />
+          </div>
 
-          <motion.div
-            variants={scaleIn}
-            initial={shouldReduceMotion ? false : "hidden"}
-            animate={shouldReduceMotion ? undefined : "visible"}
-            style={{ y: heroImageY }}
-            className="relative hidden lg:block"
-          >
-            <div className="absolute -inset-8 rounded-full border border-gold/20" />
-            <div className="absolute -inset-20 rounded-full border border-white/10" />
-            <motion.div
-              variants={imageReveal}
-              className="group relative overflow-hidden rounded-[2rem] shadow-2xl"
-              whileHover={shouldReduceMotion ? undefined : { scale: 1.01 }}
-            >
-              <img
-                className="relative aspect-[4/5] w-full object-cover grayscale transition duration-500 group-hover:opacity-0"
-                src={imghome}
-                alt={
-                  language === "fr"
-                    ? "Architecture et construction"
-                    : "Architecture and construction"
-                }
-              />
-              <img
-                className="absolute inset-0 aspect-[4/5] w-full object-contain bg-ink/90 p-10 opacity-0 transition duration-500 group-hover:opacity-100"
-                src={logo}
-                alt="90 Sterling Road logo"
-              />
-            </motion.div>
-            <div className="glass absolute -bottom-8 -left-8 max-w-xs rounded-2xl p-6">
-              <p className="text-sm font-bold">{copy.missionCard}</p>
-              <p className="mt-2 text-xs leading-6 text-white/60">
-                {copy.missionText}
-              </p>
+          <div className="relative z-10 mx-auto flex min-h-[820px] max-w-[1400px] items-center px-4 pb-20 pt-32 sm:px-6 lg:px-10">
+            <div className="grid w-full items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
+              <motion.div
+                variants={fadeUp}
+                initial={shouldReduceMotion ? false : "hidden"}
+                animate={shouldReduceMotion ? undefined : "visible"}
+                className="max-w-2xl"
+              >
+                <motion.div>
+                  <div className="eyebrow">{copy.eyebrow}</div>
+                </motion.div>
+                <motion.h1
+                  variants={fadeUpDelayed}
+                  className="max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
+                >
+                  {copy.title}
+                </motion.h1>
+                <motion.p
+                  variants={fadeUpDelayed}
+                  className="mt-8 max-w-xl text-lg leading-8 text-white/65"
+                >
+                  {copy.text}
+                </motion.p>
+                <motion.div
+                  variants={staggerContainer}
+                  initial={shouldReduceMotion ? false : "hidden"}
+                  animate={shouldReduceMotion ? undefined : "visible"}
+                  className="mt-10 flex flex-wrap gap-4"
+                >
+                  <motion.div
+                    variants={fadeUpDelayed}
+                    whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                  >
+                    <Link to="/expertise" className="button-primary">
+                      <span>{copy.ctaPrimary}</span>
+                      <motion.span
+                        whileHover={shouldReduceMotion ? undefined : { x: 5 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <ArrowUpRight size={17} />
+                      </motion.span>
+                    </Link>
+                  </motion.div>
+                  <motion.div
+                    variants={fadeUpDelayed}
+                    whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                  >
+                    <Link
+                      to="/projects"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-gold hover:text-gold"
+                    >
+                      <span>{copy.ctaSecondary}</span>
+                      <motion.span
+                        whileHover={shouldReduceMotion ? undefined : { x: 5 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <ArrowDownRight size={17} />
+                      </motion.span>
+                    </Link>
+                  </motion.div>
+                </motion.div>
+                <motion.div
+                  variants={staggerContainer}
+                  initial={shouldReduceMotion ? false : "hidden"}
+                  animate={shouldReduceMotion ? undefined : "visible"}
+                  className="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-6"
+                >
+                  <motion.div variants={staggerItem}>
+                    <p className="text-3xl font-bold text-gold">20+</p>
+                    <p className="mt-1 text-xs text-white/50">
+                      {copy.statYears}
+                    </p>
+                  </motion.div>
+                  <motion.div variants={staggerItem}>
+                    <p className="text-3xl font-bold text-gold">5</p>
+                    <p className="mt-1 text-xs text-white/50">
+                      {copy.statPrinciples}
+                    </p>
+                  </motion.div>
+                  <motion.div variants={staggerItem}>
+                    <p className="text-3xl font-bold text-gold">360°</p>
+                    <p className="mt-1 text-xs text-white/50">
+                      {copy.statVision}
+                    </p>
+                  </motion.div>
+                </motion.div>
+              </motion.div>
+
+              <motion.div
+                variants={scaleIn}
+                initial={shouldReduceMotion ? false : "hidden"}
+                animate={shouldReduceMotion ? undefined : "visible"}
+                style={{ y: heroImageY }}
+                className="relative hidden lg:block"
+              >
+                <div className="mx-auto max-w-[540px] rounded-[2rem] border border-white/15 bg-white/5 p-3 shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur-sm">
+                  <div className="relative h-[540px] overflow-hidden rounded-[1.5rem]">
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={slides[currentSlide].image}
+                        src={slides[currentSlide].image}
+                        alt={slides[currentSlide].title}
+                        initial={{ opacity: 0, scale: 1.08 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 1.06 }}
+                        transition={{ duration: 0.8, ease: "easeInOut" }}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </AnimatePresence>
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071926]/90 via-[#071926]/35 to-transparent" />
+
+                    <div className="absolute inset-x-0 bottom-0 p-5">
+                      <motion.div
+                        key={slides[currentSlide].title}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45, ease: "easeOut" }}
+                        className="rounded-2xl border border-white/10 bg-[#071926]/45 p-4 backdrop-blur-sm"
+                      >
+                        <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold">
+                          {slides[currentSlide].eyebrow}
+                        </p>
+                        <h3 className="mt-2 text-xl font-semibold text-white">
+                          {slides[currentSlide].title}
+                        </h3>
+                        <p className="mt-2 text-xs leading-6 text-white/75">
+                          {slides[currentSlide].text}
+                        </p>
+                      </motion.div>
+                    </div>
+
+                    <div className="absolute right-4 top-4 flex items-center gap-2">
+                      {slides.map((slide, index) => (
+                        <button
+                          key={slide.title}
+                          type="button"
+                          aria-label={`Afficher la diapositive ${index + 1}`}
+                          onClick={() => setCurrentSlide(index)}
+                          className={`h-2.5 rounded-full transition-all ${
+                            index === currentSlide
+                              ? "w-8 bg-gold"
+                              : "w-2.5 bg-white/60 hover:bg-white/80"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* <div className="glass absolute -bottom-8 -left-8 max-w-xs rounded-2xl p-6">
+                  <p className="text-sm font-bold">{copy.missionCard}</p>
+                  <p className="mt-2 text-xs leading-6 text-white/60">
+                    {copy.missionText}
+                  </p>
+                </div> */}
+              </motion.div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 

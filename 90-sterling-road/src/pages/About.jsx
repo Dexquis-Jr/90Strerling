@@ -1,33 +1,121 @@
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import SectionHeading from "../components/SectionHeading";
 import { useLanguage } from "../context/LanguageContext";
 import { uiTranslations } from "../i18n/translations";
 import { getSiteContent } from "../data/siteData";
-import SterlingWord from "../Images/SterlingWord.png";
+import Poto from "../Images/travail/Poto.jpeg";
+import Beton from "../Images/travail/beton.jpeg";
 
 export default function About() {
   const { language } = useLanguage();
   const copy = uiTranslations[language].about;
   const { principles } = getSiteContent(language);
 
+  const slides = [
+    {
+      image: Poto,
+      eyebrow: language === "fr" ? "Notre histoire" : "Our story",
+      title:
+        language === "fr"
+          ? "Une vision bâtie autour de l’excellence"
+          : "A vision built on excellence",
+      text:
+        language === "fr"
+          ? "Nous concevons des projets ambitieux, pensés pour durer et inspirer les générations futures."
+          : "We create ambitious projects designed to last and inspire future generations.",
+    },
+    {
+      image: Beton,
+      eyebrow: language === "fr" ? "Notre méthode" : "Our method",
+      title:
+        language === "fr"
+          ? "Des fondations solides pour des projets durables"
+          : "Strong foundations for lasting impact",
+      text:
+        language === "fr"
+          ? "Chaque réalisation repose sur une expertise pointue, une rigueur de projet et un engagement durable."
+          : "Every project is driven by deep expertise, operational rigor, and a long-term vision.",
+    },
+  ];
+
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 4500);
+
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
   return (
     <main className="pt-20">
-      <section className="bg-ink py-24 text-white">
-        <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <div className="eyebrow">{copy.eyebrow}</div>
-            <h1 className="text-5xl font-semibold leading-tight sm:text-6xl">
-              {copy.title}
-            </h1>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-white/65">
-              {copy.text}
-            </p>
+      <section className="relative isolate overflow-hidden bg-ink py-0 text-white">
+        <div className="relative min-h-[760px]">
+          <div className="absolute inset-0">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={slides[currentSlide].image}
+                src={slides[currentSlide].image}
+                alt={slides[currentSlide].title}
+                initial={{ opacity: 0, scale: 1.08 }}
+                animate={{ opacity: 1, scale: 1.03 }}
+                exit={{ opacity: 0, scale: 1.06 }}
+                transition={{ duration: 0.9, ease: "easeInOut" }}
+                className="h-full w-full object-cover"
+              />
+            </AnimatePresence>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071926]/90 via-[#071926]/50 to-[#071926]/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071926] via-[#071926]/20 to-transparent" />
           </div>
-          <img
-            src={SterlingWord}
-            alt={language === "fr" ? "Bâtiment moderne" : "Modern building"}
-            className="aspect-[4/3] rounded-3xl object-cover"
-          />
+
+          <div className="relative z-10 mx-auto flex min-h-[760px] max-w-[1400px] items-end px-4 pb-16 pt-36 sm:px-6 lg:px-10">
+            <div className="max-w-2xl">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="mb-6 inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.28em] text-gold backdrop-blur-sm"
+              >
+                {copy.eyebrow}
+              </motion.div>
+              <motion.h1
+                key={slides[currentSlide].title}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="max-w-xl text-5xl font-semibold leading-tight sm:text-6xl lg:text-7xl"
+              >
+                {slides[currentSlide].title}
+              </motion.h1>
+              <motion.p
+                key={slides[currentSlide].text}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="mt-7 max-w-xl text-lg leading-8 text-white/75"
+              >
+                {slides[currentSlide].text}
+              </motion.p>
+
+              <div className="mt-8 flex items-center gap-2">
+                {slides.map((slide, index) => (
+                  <button
+                    key={slide.title}
+                    type="button"
+                    aria-label={`Afficher la diapositive ${index + 1}`}
+                    onClick={() => setCurrentSlide(index)}
+                    className={`h-2.5 rounded-full transition-all ${
+                      index === currentSlide
+                        ? "w-8 bg-gold"
+                        : "w-2.5 bg-white/60 hover:bg-white/80"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <section className="py-24">

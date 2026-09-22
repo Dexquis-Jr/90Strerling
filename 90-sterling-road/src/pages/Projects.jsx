@@ -5,6 +5,7 @@ import SectionHeading from "../components/SectionHeading";
 import { useLanguage } from "../context/LanguageContext";
 import { uiTranslations } from "../i18n/translations";
 import { getSiteContent } from "../data/siteData";
+import manwork from "../Images/travail/manwork.jpeg";
 
 function ProjectImageSlider({ images, title }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -105,15 +106,49 @@ export default function Projects() {
 
   return (
     <main className="pt-20">
-      <section className="bg-ink py-24 text-white">
-        <div className="container-page">
-          <div className="eyebrow">{copy.eyebrow}</div>
-          <h1 className="max-w-4xl text-5xl font-semibold leading-tight sm:text-6xl">
-            {copy.title}
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-white/65">
-            {copy.text}
-          </p>
+      <section className="relative isolate overflow-hidden bg-ink py-0 text-white">
+        <div className="relative min-h-[680px]">
+          <div className="absolute inset-0 overflow-hidden">
+            <motion.img
+              src={manwork}
+              alt={copy.title}
+              initial={{ scale: 1.08 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 12, ease: "easeInOut" }}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071926]/90 via-[#071926]/55 to-[#071926]/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071926] via-[#071926]/20 to-transparent" />
+          </div>
+
+          <div className="relative z-10 mx-auto flex min-h-[680px] max-w-[1400px] items-end px-4 pb-16 pt-32 sm:px-6 lg:px-10">
+            <div className="max-w-2xl">
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="mb-6 inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.28em] text-gold backdrop-blur-sm"
+              >
+                {copy.eyebrow}
+              </motion.div>
+              <motion.h1
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="max-w-xl text-5xl font-semibold leading-tight sm:text-6xl lg:text-7xl"
+              >
+                {copy.title}
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="mt-7 max-w-xl text-lg leading-8 text-white/75"
+              >
+                {copy.text}
+              </motion.p>
+            </div>
+          </div>
         </div>
       </section>
       <section className="py-24">

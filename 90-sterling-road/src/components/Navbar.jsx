@@ -59,7 +59,8 @@ export default function Navbar() {
             src={logo}
             alt="90 Sterling Road"
             className="h-12 w-auto object-contain sm:h-14"
-          />
+          />  <br />
+           <p className="p-4 text-2xl font-bold text-gold ">90 Sterling Road</p>
         </Link>
 
         <div className="hidden items-center gap-4 lg:flex">
