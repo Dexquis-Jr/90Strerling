@@ -10,7 +10,7 @@ import alainDessea from "../Images/leader/AlainDessea.jpeg";
 import anthonyCarrucci from "../Images/leader/AnthonyCarruci.jpeg";
 import davidWilson from "../Images/leader/DavidWilson.jpeg";
 import dwight from "../Images/leader/Dwight.jpg";
-import firmin from "../Images/leader/Firmin.jpeg";
+// import firmin from "../Images/leader/Firmin.jpeg";
 import rickGenoski from "../Images/leader/RickGenoski.jpeg";
 import stevenTSung from "../Images/leader/StevenTSung.jpeg";
 import yuriyStus from "../Images/leader/YuriyStus.jpeg";
@@ -23,7 +23,7 @@ const leaderPhotos = {
   "David Wilson": davidWilson,
   "Steven T. Sung": stevenTSung,
   "Yuriy Stus": yuriyStus,
-  "Firmin Nkamleu Ngassam": firmin,
+  // "Firmin Nkamleu Ngassam": firmin,
 };
 
 export default function Team() {

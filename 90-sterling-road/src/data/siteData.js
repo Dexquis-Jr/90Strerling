@@ -83,6 +83,15 @@ export const siteContent = {
       },
     ],
     projects: [
+          {
+        title: "Électrification rurale du Zanzan",
+        location: "Bou­na, Côte d’Ivoire",
+        category: "Énergie",
+        amount: "Projet sur 3 ans",
+        image: zanzan_1,
+        images: [zanzan_1, zanzan_2],
+        text: "Renforcement des ouvrages électriques et accès à l’électricité dans le district du Zanzan.",
+      },
       {
         title: "Nocatee Parkway",
         location: "Floride, États-Unis",
@@ -128,15 +137,7 @@ export const siteContent = {
         images: [charlote_1, charlote_2, charlote_3],
         text: "Soutien à la gestion de projet, conception technique et systèmes de transport léger sur rail.",
       },
-      {
-        title: "Électrification rurale du Zanzan",
-        location: "Bou­na, Côte d’Ivoire",
-        category: "Énergie",
-        amount: "Projet sur 3 ans",
-        image: zanzan_1,
-        images: [zanzan_1, zanzan_2],
-        text: "Renforcement des ouvrages électriques et accès à l’électricité dans le district du Zanzan.",
-      },
+  
     ],
     leaders: [
       {
@@ -174,11 +175,11 @@ export const siteContent = {
         role: "Chief Technology Officer",
         text: "Expert des centres de données, réseaux, cloud, stockage, cybersécurité et environnements numériques.",
       },
-      {
-        name: "Firmin Nkamleu Ngassam",
-        role: "Vice-président du développement de projets",
-        text: "Ingénieur électrique spécialisé dans l’énergie, le photovoltaïque et l’électrification en Afrique.",
-      },
+      // {
+      //   name: "Firmin Nkamleu Ngassam",
+      //   role: "Vice-président du développement de projets",
+      //   text: "Ingénieur électrique spécialisé dans l’énergie, le photovoltaïque et l’électrification en Afrique.",
+      // },
     ],
   },
   en: {

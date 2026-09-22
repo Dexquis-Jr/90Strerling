@@ -34,7 +34,7 @@ export default function Navbar() {
     <motion.header
       animate={{
         backgroundColor: scrolled
-          ? "rgba(11, 23, 39, 0.9)"
+          ? "rgba(0,174,239, 0.7)"
           : "rgba(11, 23, 39, 0.15)",
         boxShadow: scrolled
           ? "0 10px 30px rgba(11,23,39,0.12)"
@@ -60,7 +60,7 @@ export default function Navbar() {
             alt="90 Sterling Road"
             className="h-12 w-auto object-contain sm:h-14"
           />  <br />
-           <p className="p-4 text-2xl font-bold text-gold ">90 Sterling Road</p>
+           <p className="p-4 text-2xl font-bold text-gold sm:text-sm">90 Sterling Road</p>
         </Link>
 
         <div className="hidden items-center gap-4 lg:flex">
@@ -70,7 +70,7 @@ export default function Navbar() {
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `text-sm tracking-[0.08em] transition ${isActive ? "font-bold text-gold" : "text-white/70 hover:text-white"}`
+                  `text-sm tracking-[0.08em] transition ${isActive ? "font-bold text-xl text-gold" : "text-white/70 hover:text-white"}`
                 }
               >
                 {label}

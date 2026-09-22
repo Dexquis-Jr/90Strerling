@@ -357,10 +357,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="premium-section bg-ink text-white">
-        <div className="container-page">
+      <section className="premium-section bg-blue-200">
+        <div className="container-page ">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHeading
+            <SectionHeading 
               eyebrow={copy.projects}
               title={copy.projectsTitle}
               text={copy.projectsText}
@@ -395,17 +395,17 @@ export default function Home() {
                   transition={{ duration: 0.5 }}
                   className="aspect-[4/3] w-full object-cover grayscale transition duration-700 group-hover:grayscale-0"
                 />
-                <div className="p-6">
+                <div className="p-6 glas">
                   <p className="text-xs font-bold uppercase tracking-widest text-gold">
                     {project.category}
                   </p>
-                  <h3 className="mt-3 text-xl font-bold leading-snug">
+                  <h3 className="mt-3 text-xl font-bold leading-snug text-ink">
                     {project.title}
                   </h3>
-                  <p className="mt-2 text-sm text-white/50">
+                  <p className="mt-2 text-sm text-ink">
                     {project.location}
                   </p>
-                  <p className="mt-4 text-sm leading-7 text-white/65">
+                  <p className="mt-4 text-sm leading-7 text-ink font-bold">
                     {project.text}
                   </p>
                 </div>
