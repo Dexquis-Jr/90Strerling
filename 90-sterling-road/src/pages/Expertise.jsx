@@ -15,18 +15,19 @@ import { getSiteContent } from "../data/siteData";
 import logomenwork from "../Images/travail/logomenwork.jpeg";
 import manwork from "../Images/travail/manwork.jpeg";
 
-import Eaux1  from "../Images/expertise/Eaux1.webp";
-import Eaux2  from "../Images/expertise/Eau2.webp";
-import Energie1  from "../Images/expertise/Energie1.webp";
-import Energie2  from "../Images/expertise/Energie2.webp";
-import Gestion1  from "../Images/expertise/gestion1.webp";
-import Gestion2  from "../Images/expertise/gestion2.webp";
-import grandO1  from "../Images/expertise/grandO1.webp";
-import grandO2  from "../Images/expertise/grandO2.webp";
-import tech1  from "../Images/expertise/tech1.webp";
-import tech2  from "../Images/expertise/tech2.webp";
-import telecom1  from "../Images/expertise/telecom1.webp";
-import telecom2  from "../Images/expertise/telecom2.webp";
+import Eaux1 from "../Images/expertise/Eaux1.webp";
+import Eaux2 from "../Images/expertise/Eau2.webp";
+import Energie1 from "../Images/expertise/Energie1.webp";
+import Energie2 from "../Images/expertise/Energie2.webp";
+import Gestion1 from "../Images/expertise/gestion1.webp";
+import Gestion2 from "../Images/expertise/gestion2.webp";
+import grandO1 from "../Images/expertise/grandO1.webp";
+import grandO2 from "../Images/expertise/grandO2.webp";
+import tech1 from "../Images/expertise/tech1.webp";
+import tech2 from "../Images/expertise/tech2.webp";
+import telecom1 from "../Images/expertise/telecom1.webp";
+import telecom2 from "../Images/expertise/telecom2.webp";
+import { Helmet } from "react-helmet-async";
 
 const icons = {
   Building2,
@@ -43,7 +44,7 @@ const expertiseMedia = {
   "Water & sanitation": [Eaux1, Eaux2],
   "Clean energy": [Energie1, Energie2],
   Technologies: [tech1, tech2],
-  Télécomunication: [telecom1, telecom2],
+  Telecomunication: [telecom1, telecom2],
   "Project management": [Gestion2, Gestion1],
 };
 
@@ -111,6 +112,7 @@ function ExpertiseCard({ item, index, language }) {
 }
 
 export default function Expertise() {
+  
   const { language } = useLanguage();
   const copy = uiTranslations[language].expertisePage;
   const { expertise } = getSiteContent(language);
@@ -153,6 +155,19 @@ export default function Expertise() {
   }, [slides.length]);
 
   return (
+    <><Helmet>
+    <title>Notre Expertise | 90 Sterling Road Inc.</title>
+
+    <meta
+      name="description"
+      content="Découvrez l'expertise de 90 Sterling Road Inc. en matière d'infrastructures, d'eau, d'énergie, de technologie, de transport et de gestion de projets."
+    />
+
+    <link
+      rel="canonical"
+      href="https://90-strerling-alpha.vercel.app/expertise"
+    />
+  </Helmet>;
     <main className="pt-20">
       <section className="relative isolate overflow-hidden bg-ink py-0 text-white">
         <div className="relative min-h-[760px]">
@@ -249,5 +264,6 @@ export default function Expertise() {
         </div>
       </section>
     </main>
+    </>
   );
 }

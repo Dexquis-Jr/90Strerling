@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone, Send } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import { useLanguage } from "../context/LanguageContext";
 import { uiTranslations } from "../i18n/translations";
+import { Helmet } from "react-helmet-async";
 
 export default function Contact() {
   const { language } = useLanguage();
@@ -21,6 +22,17 @@ export default function Contact() {
   };
 
   return (
+    <>  <Helmet>
+    <title>
+       Contactez nous| 90 Sterling Road Inc.
+    </title>
+
+    <meta
+      name="description"
+      content="90 Sterling Road Inc. Présentez-nous votre besoin. Notre équipe pourra étudier le contexte, les objectifs et les prochaines étapes."
+    />
+    <link rel="canonical" href="https://90-strerling-alpha.vercel.app/contact" />
+  </Helmet>;
     <main className="pt-20">
       <section className="bg-sand py-24">
         <div className="container-page">
@@ -136,5 +148,6 @@ export default function Contact() {
         </div>
       </section>
     </main>
+    </>
   );
 }

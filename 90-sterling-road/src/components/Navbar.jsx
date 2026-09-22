@@ -60,7 +60,7 @@ export default function Navbar() {
             alt="90 Sterling Road"
             className="h-12 w-auto object-contain sm:h-14"
           />  <br />
-           <p className="p-4 text-2xl font-bold text-gold sm:text-sm">90 Sterling Road</p>
+           <p className="p-4 text-xl font-bold text-gold sm:text-xl">90 Sterling Road</p>
         </Link>
 
         <div className="hidden items-center gap-4 lg:flex">

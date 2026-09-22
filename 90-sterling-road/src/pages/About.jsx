@@ -6,6 +6,7 @@ import { uiTranslations } from "../i18n/translations";
 import { getSiteContent } from "../data/siteData";
 import Poto from "../Images/travail/Poto.jpeg";
 import Beton from "../Images/travail/beton.jpeg";
+import { Helmet } from "react-helmet-async";
 
 export default function About() {
   const { language } = useLanguage();
@@ -50,127 +51,145 @@ export default function About() {
   }, [slides.length]);
 
   return (
-    <main className="pt-20">
-      <section className="relative isolate overflow-hidden bg-ink py-0 text-white">
-        <div className="relative min-h-[760px]">
-          <div className="absolute inset-0">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={slides[currentSlide].image}
-                src={slides[currentSlide].image}
-                alt={slides[currentSlide].title}
-                initial={{ opacity: 0, scale: 1.08 }}
-                animate={{ opacity: 1, scale: 1.03 }}
-                exit={{ opacity: 0, scale: 1.06 }}
-                transition={{ duration: 0.9, ease: "easeInOut" }}
-                className="h-full w-full object-cover"
-              />
-            </AnimatePresence>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#071926]/90 via-[#071926]/50 to-[#071926]/30" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071926] via-[#071926]/20 to-transparent" />
-          </div>
+    <>
+      {" "}
+      <Helmet>
+        <title>À propos de nous | 90 Sterling Road Inc.</title>
 
-          <div className="relative z-10 mx-auto flex min-h-[760px] max-w-[1400px] items-end px-4 pb-16 pt-36 sm:px-6 lg:px-10">
-            <div className="max-w-2xl">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="mb-6 inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.28em] text-gold backdrop-blur-sm"
-              >
-                {copy.eyebrow}
-              </motion.div>
-              <motion.h1
-                key={slides[currentSlide].title}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="max-w-xl text-5xl font-semibold leading-tight sm:text-6xl lg:text-7xl"
-              >
-                {slides[currentSlide].title}
-              </motion.h1>
-              <motion.p
-                key={slides[currentSlide].text}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="mt-7 max-w-xl text-lg leading-8 text-white/75"
-              >
-                {slides[currentSlide].text}
-              </motion.p>
+        <meta
+          name="description"
+          content="90 Sterling Road Inc. fournit des solutions d'infrastructure, d'ingénierie, d'énergie, d'eau et de technologie."
+        />
+        <link
+          rel="canonical"
+          href="https://90-strerling-alpha.vercel.app/about"
+        />
+      </Helmet>
+      ;
+      <main className="pt-20">
+        <section className="relative isolate overflow-hidden bg-ink py-0 text-white">
+          <div className="relative min-h-[760px]">
+            <div className="absolute inset-0">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={slides[currentSlide].image}
+                  src={slides[currentSlide].image}
+                  alt={slides[currentSlide].title}
+                  initial={{ opacity: 0, scale: 1.08 }}
+                  animate={{ opacity: 1, scale: 1.03 }}
+                  exit={{ opacity: 0, scale: 1.06 }}
+                  transition={{ duration: 0.9, ease: "easeInOut" }}
+                  className="h-full w-full object-cover"
+                />
+              </AnimatePresence>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#071926]/90 via-[#071926]/50 to-[#071926]/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071926] via-[#071926]/20 to-transparent" />
+            </div>
 
-              <div className="mt-8 flex items-center gap-2">
-                {slides.map((slide, index) => (
-                  <button
-                    key={slide.title}
-                    type="button"
-                    aria-label={`Afficher la diapositive ${index + 1}`}
-                    onClick={() => setCurrentSlide(index)}
-                    className={`h-2.5 rounded-full transition-all ${
-                      index === currentSlide
-                        ? "w-8 bg-gold"
-                        : "w-2.5 bg-white/60 hover:bg-white/80"
-                    }`}
-                  />
-                ))}
+            <div className="relative z-10 mx-auto flex min-h-[760px] max-w-[1400px] items-end px-4 pb-16 pt-36 sm:px-6 lg:px-10">
+              <div className="max-w-2xl">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="mb-6 inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.28em] text-gold backdrop-blur-sm"
+                >
+                  {copy.eyebrow}
+                </motion.div>
+                <motion.h1
+                  key={slides[currentSlide].title}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="max-w-xl text-5xl font-semibold leading-tight sm:text-6xl lg:text-7xl"
+                >
+                  {slides[currentSlide].title}
+                </motion.h1>
+                <motion.p
+                  key={slides[currentSlide].text}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="mt-7 max-w-xl text-lg leading-8 text-white/75"
+                >
+                  {slides[currentSlide].text}
+                </motion.p>
+
+                <div className="mt-8 flex items-center gap-2">
+                  {slides.map((slide, index) => (
+                    <button
+                      key={slide.title}
+                      type="button"
+                      aria-label={`Afficher la diapositive ${index + 1}`}
+                      onClick={() => setCurrentSlide(index)}
+                      className={`h-2.5 rounded-full transition-all ${
+                        index === currentSlide
+                          ? "w-8 bg-gold"
+                          : "w-2.5 bg-white/60 hover:bg-white/80"
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-      <section className="py-24">
-        <div className="container-page grid gap-16 lg:grid-cols-2">
-          <SectionHeading
-            eyebrow={copy.identity}
-            title={copy.identityTitle}
-            text={copy.identityText}
-          />
-          <div className="space-y-8 text-base leading-8 text-slate-600">
-            <p>
-              {language === "fr"
-                ? "Notre capacité repose sur une combinaison de compétences en architecture, ingénierie, construction, gestion d’actifs, énergie, technologie et développement de projets."
-                : "Our capacity is built on a combination of skills in architecture, engineering, construction, asset management, energy, technology and project development."}
-            </p>
-            <p>
-              {language === "fr"
-                ? "Nous travaillons à proposer des solutions sur mesure pour répondre aux défis complexes des clients, des gouvernements et des communautés."
-                : "We work to provide tailored solutions to the complex challenges faced by clients, governments and communities."}
-            </p>
-            <p>
-              {language === "fr"
-                ? "Notre vision pour l’Afrique est liée à l’amélioration des infrastructures, à la création d’emplois, à l’accès aux services essentiels et à la croissance économique durable."
-                : "Our vision for Africa is linked to improved infrastructure, job creation, access to essential services and sustainable economic growth."}
-            </p>
+        </section>
+        <section className="py-24">
+          <div className="container-page grid gap-16 lg:grid-cols-2">
+            <SectionHeading
+              eyebrow={copy.identity}
+              title={copy.identityTitle}
+              text={copy.identityText}
+            />
+            <div className="space-y-8 text-base leading-8 text-slate-600">
+              <p>
+                {language === "fr"
+                  ? "Notre capacité repose sur une combinaison de compétences en architecture, ingénierie, construction, gestion d’actifs, énergie, technologie et développement de projets."
+                  : "Our capacity is built on a combination of skills in architecture, engineering, construction, asset management, energy, technology and project development."}
+              </p>
+              <p>
+                {language === "fr"
+                  ? "Nous travaillons à proposer des solutions sur mesure pour répondre aux défis complexes des clients, des gouvernements et des communautés."
+                  : "We work to provide tailored solutions to the complex challenges faced by clients, governments and communities."}
+              </p>
+              <p>
+                {language === "fr"
+                  ? "Notre vision pour l’Afrique est liée à l’amélioration des infrastructures, à la création d’emplois, à l’accès aux services essentiels et à la croissance économique durable."
+                  : "Our vision for Africa is linked to improved infrastructure, job creation, access to essential services and sustainable economic growth."}
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
-      <section className="bg-sand py-24">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow={copy.method}
-            title={copy.methodTitle}
-            center
-          />
-          <div className="mt-14 grid gap-5 md:grid-cols-5">
-            {principles.map((p, i) => (
-              <motion.div
-                key={p.number}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="rounded-2xl bg-white p-6"
-              >
-                <span className="text-sm font-bold text-gold">{p.number}</span>
-                <h3 className="mt-8 text-xl font-bold">{p.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-slate-600">
-                  {p.text}
-                </p>
-              </motion.div>
-            ))}
+        </section>
+        <section className="bg-sand py-24">
+          <div className="container-page">
+            <SectionHeading
+              eyebrow={copy.method}
+              title={copy.methodTitle}
+              center
+            />
+            <div className="mt-14 grid gap-5 md:grid-cols-5">
+              {principles.map((p, i) => (
+                <motion.div
+                  key={p.number}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="rounded-2xl bg-white p-6"
+                >
+                  <span className="text-sm font-bold text-gold">
+                    {p.number}
+                  </span>
+                  <h3 className="mt-8 text-xl font-bold">{p.title}</h3>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                    {p.text}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </>
   );
 }

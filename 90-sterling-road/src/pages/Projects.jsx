@@ -6,6 +6,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { uiTranslations } from "../i18n/translations";
 import { getSiteContent } from "../data/siteData";
 import manwork from "../Images/travail/manwork.jpeg";
+import { Helmet } from "react-helmet-async";
 
 function ProjectImageSlider({ images, title }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -105,6 +106,19 @@ export default function Projects() {
       : projects.filter((p) => p.category === filter);
 
   return (
+    <>  <Helmet>
+    <title>Nos projets | 90 Sterling Road Inc.</title>
+
+    <meta
+      name="description"
+      content="Découvrez l'expertise de 90 Sterling Road Inc. en matière d'infrastructures, d'eau, d'énergie, de technologie, de transport et de gestion de projets."
+    />
+
+    <link
+      rel="canonical"
+      href="https://90-strerling-alpha.vercel.app/projects"
+    />
+  </Helmet>;
     <main className="pt-20">
       <section className="relative isolate overflow-hidden bg-ink py-0 text-white">
         <div className="relative min-h-[680px]">
@@ -206,5 +220,6 @@ export default function Projects() {
         </div>
       </section>
     </main>
+    </>
   );
 }
