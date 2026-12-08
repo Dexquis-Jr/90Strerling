@@ -1,33 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
->
-  <url>
-    <loc>https://90-strerling-alpha.vercel.app/</loc>
-  </url>
-
-  <url>
-    <loc>https://90-strerling-alpha.vercel.app/about</loc>
-  </url>
-
-  <url>
-    <loc>https://90-strerling-alpha.vercel.app/expertise</loc>
-  </url>
-
-  <url>
-    <loc>https://90-strerling-alpha.vercel.app/projects</loc>
-  </url>
-
-  <url>
-    <loc>https://90-strerling-alpha.vercel.app/partnership</loc>
-  </url>
-
-  <url>
-    <loc>https://90-strerling-alpha.vercel.app/team</loc>
-  </url>
-
-  <url>
-    <loc>https://90-strerling-alpha.vercel.app/contact</loc>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://90-sterling.vercel.app/</loc></url>
+  <url><loc>https://90-sterling.vercel.app/about</loc></url>
+  <url><loc>https://90-sterling.vercel.app/expertise</loc></url>
+  <url><loc>https://90-sterling.vercel.app/projects</loc></url>
+  <url><loc>https://90-sterling.vercel.app/partnership</loc></url>
+  <url><loc>https://90-sterling.vercel.app/team</loc></url>
+  <url><loc>https://90-sterling.vercel.app/contact</loc></url>
 </urlset>
