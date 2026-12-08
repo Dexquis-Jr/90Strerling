@@ -46,8 +46,8 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "90 Sterling Road Inc.",
-    url: "https://90-strerling-alpha.vercel.app/",
-    logo: "https://90-strerling-alpha.vercel.app/logo90Sterling.png",
+    url: "https://90-sterling.vercel.app/",
+    logo: "https://90-sterling.vercel.app/logo90Sterling.png",
     description:
       language === "fr"
         ? "90 Sterling Road Inc. propose des solutions en infrastructures, ingénierie, énergie, eau et technologies."
@@ -114,7 +114,7 @@ export default function Home() {
 
         <meta name="robots" content="index, follow" />
 
-        <link rel="canonical" href="https://90-strerling-alpha.vercel.app/" />
+        <link rel="canonical" href="https://90-sterling.vercel.app/" />
 
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
