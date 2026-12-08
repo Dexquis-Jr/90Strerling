@@ -22,7 +22,8 @@ export default function Contact() {
   };
 
   return (
-    <>  <Helmet>
+    <>  
+    <Helmet>
     <title>
        Contactez nous| 90 Sterling Road Inc.
     </title>

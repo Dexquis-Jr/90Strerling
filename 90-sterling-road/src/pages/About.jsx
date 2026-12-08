@@ -52,7 +52,6 @@ export default function About() {
 
   return (
     <>
-      {" "}
       <Helmet>
         <title>À propos de nous | 90 Sterling Road Inc.</title>
 
