@@ -32,8 +32,8 @@ export default function Contact() {
       name="description"
       content="90 Sterling Road Inc. Présentez-nous votre besoin. Notre équipe pourra étudier le contexte, les objectifs et les prochaines étapes."
     />
-    <link rel="canonical" href="https://90-strerling-alpha.vercel.app/contact" />
-  </Helmet>;
+    <link rel="canonical" href="https://90-sterling.vercel.app/contact" />
+  </Helmet>
     <main className="pt-20">
       <section className="bg-sand py-24">
         <div className="container-page">
