@@ -25,6 +25,7 @@ export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(getInitialLanguage);
 
   useEffect(() => {
+    document.documentElement.lang = language;
     try {
       localStorage.setItem(STORAGE_KEY, language);
     } catch (error) {
