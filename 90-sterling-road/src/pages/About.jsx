@@ -61,7 +61,7 @@ export default function About() {
         />
         <link
           rel="canonical"
-          href="https://90-strerling-alpha.vercel.app/about"
+          href="https://90-sterling.vercel.app/about"
         />
       </Helmet>
       ;
