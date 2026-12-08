@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Helmet } from "react-helmet-async";
 import SectionHeading from "../components/SectionHeading";
 import PartnersMarquee from "../components/PartnersMarquee";
 import { useLanguage } from "../context/LanguageContext";
@@ -17,6 +18,11 @@ export default function Partnership() {
 
   return (
     <main className="pt-20">
+      <Helmet>
+        <title>{language === "fr" ? "Partenariats | 90 Sterling Road Inc." : "Partnerships | 90 Sterling Road Inc."}</title>
+        <meta name="description" content={language === "fr" ? "Découvrez les opportunités de partenariat avec 90 Sterling Road Inc." : "Explore partnership opportunities with 90 Sterling Road Inc."} />
+        <link rel="canonical" href="https://90-sterling.vercel.app/partnership" />
+      </Helmet>
       <section className="bg-ink py-24 text-white">
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
