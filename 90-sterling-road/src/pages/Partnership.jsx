@@ -55,7 +55,7 @@ export default function Partnership() {
               items={partnerItems}
               direction="left"
               duration={28}
-              className="h-24"
+              className="py-2"
             />
           </div>
         </div>
