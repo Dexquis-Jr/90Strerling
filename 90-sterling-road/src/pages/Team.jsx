@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Helmet } from "react-helmet-async";
 import SectionHeading from "../components/SectionHeading";
 import { useLanguage } from "../context/LanguageContext";
 import { uiTranslations } from "../i18n/translations";
@@ -70,6 +71,11 @@ export default function Team() {
 
   return (
     <main className="pt-20">
+      <Helmet>
+        <title>{language === "fr" ? "Notre équipe | 90 Sterling Road Inc." : "Our Team | 90 Sterling Road Inc."}</title>
+        <meta name="description" content={language === "fr" ? "Découvrez l’équipe dirigeante et les talents de 90 Sterling Road Inc." : "Meet the leadership and team behind 90 Sterling Road Inc."} />
+        <link rel="canonical" href="https://90-sterling.vercel.app/team" />
+      </Helmet>
       <section className="relative isolate overflow-hidden bg-ink py-0 text-white">
         <div className="relative min-h-[680px]">
           <div className="absolute inset-0 overflow-hidden">
