@@ -69,15 +69,15 @@ export default function Home() {
     },
     {
       image: menwork,
-      eyebrow: language === "fr" ? "Équipe & expertise" : "Team & expertise",
+      eyebrow: language === "fr" ? "Ingénierie & exécution" : "Engineering & delivery",
       title:
         language === "fr"
-          ? "Une maîtrise d’œuvre au service de vos ambitions"
-          : "Execution excellence driven by your vision",
+          ? "Une expertise mobilisée pour les projets complexes"
+          : "Expertise mobilized for complex projects",
       text:
         language === "fr"
-          ? "Une coordination précise, un savoir-faire rigoureux et une vision 360° sur chaque étape."
-          : "Precise coordination, disciplined craftsmanship, and a 360° perspective at every stage.",
+          ? "Planification, coordination technique et partenariats pour accompagner chaque étape du projet."
+          : "Planning, technical coordination and partnerships to support every stage of a project.",
     },
     {
       image: imghome,
@@ -421,7 +421,7 @@ export default function Home() {
                 >
                   {project.image ? (
                     <motion.img
-                      src={project.image}
+                      src={project.images?.[0] ?? project.image ?? imghome}
                       alt={project.title}
                       whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
                       transition={{ duration: 0.5 }}
