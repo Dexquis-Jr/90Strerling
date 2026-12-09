@@ -129,7 +129,7 @@ export const siteContent = {
         images: [],
         text: "Contribution mentionnée à la structuration du projet ferroviaire, à la sélection de partenaires et aux démarches auprès de l’État.",
         source: "Rapport de suivi UA2P/PAGDS, quatrième trimestre 2025.",
-        sourceUrl: "https://www.gouv.ci/",
+        
       },
       {
         title: "Nocatee Parkway",
