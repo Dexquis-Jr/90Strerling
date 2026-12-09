@@ -140,16 +140,28 @@ export default function Projects() {
             <div className="mt-14 space-y-16">
               {sections.map((section) => {
                 const items = localProjects.filter((project) => project.status === section.key);
-                if (!items.length) return null;
+                if (!items.length && !["completed", "in-progress"].includes(section.key)) return null;
                 return (
                   <section key={section.key}>
                     <div className="mb-7 border-b border-slate-200 pb-5">
                       <h2 className="text-2xl font-bold text-ink">{section.title}</h2>
                       <p className="mt-2 text-sm leading-6 text-slate-500">{section.intro}</p>
                     </div>
-                    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                      {items.map((project) => <ProjectCard key={project.title} project={project} language={language} />)}
-                    </div>
+                    {items.length > 0 ? (
+                      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                        {items.map((project) => <ProjectCard key={project.title} project={project} language={language} />)}
+                      </div>
+                    ) : (
+                      <p className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm leading-7 text-slate-600">
+                        {language === "fr"
+                          ? section.key === "completed"
+                            ? "Aucun projet achevé et réceptionné n’est confirmé par les sources actuellement disponibles."
+                            : "Aucun projet dont l’exécution actuelle est confirmée n’est renseigné à ce jour."
+                          : section.key === "completed"
+                            ? "No completed and formally handed-over project is confirmed by the sources currently available."
+                            : "No project with currently confirmed execution is listed at this time."}
+                      </p>
+                    )}
                   </section>
                 );
               })}
