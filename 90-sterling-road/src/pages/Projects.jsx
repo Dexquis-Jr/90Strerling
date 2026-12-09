@@ -11,6 +11,8 @@ import { Helmet } from "react-helmet-async";
 const statusLabels = {
   fr: {
     completed: "Achevé — réception confirmée",
+    inProgress: "Projets en cours",
+    preparationTitle: "Projets en préparation",
     "in-progress": "En cours — achèvement à confirmer",
     preparation: "En préparation",
     "group-reference": "Référence internationale du groupe",
@@ -25,6 +27,8 @@ const statusLabels = {
   },
   en: {
     completed: "Completed — handover confirmed",
+    inProgress: "Projects in progress",
+    preparationTitle: "Projects in preparation",
     "in-progress": "In progress — completion to be confirmed",
     preparation: "In preparation",
     "group-reference": "International group reference",
@@ -162,7 +166,7 @@ export default function Projects() {
         <div className="container-page py-20">
           {renderSection(labels.completed, labels.completedIntro, completed, labels.emptyCompleted)}
           {renderSection(labels.inProgress, labels.inProgressIntro, inProgress, language === "fr" ? "Aucun projet n’est actuellement classé dans cette catégorie." : "No projects are currently listed in this category.")}
-          {renderSection(labels.preparation, labels.preparationIntro, preparation, language === "fr" ? "Aucun projet n’est actuellement classé dans cette catégorie." : "No projects are currently listed in this category.")}
+          {renderSection(labels.preparationTitle, labels.preparationIntro, preparation, language === "fr" ? "Aucun projet n’est actuellement classé dans cette catégorie." : "No projects are currently listed in this category.")}
           <section className="mt-24 border-t border-slate-200 pt-16">
             <SectionHeading eyebrow={language === "fr" ? "Expérience du groupe" : "Group experience"} title={labels.groupTitle} text={labels.groupIntro} />
             <div className="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
