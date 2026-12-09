@@ -1,121 +1,90 @@
-import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, MapPin, ExternalLink } from "lucide-react";
+import { useEffect, useState } from "react";
 import SectionHeading from "../components/SectionHeading";
 import { useLanguage } from "../context/LanguageContext";
-import { uiTranslations } from "../i18n/translations";
 import { getSiteContent } from "../data/siteData";
-import manwork from "../Images/travail/manwork.jpeg";
 import { Helmet } from "react-helmet-async";
 
-const statusLabels = {
-  fr: {
-    completed: "Achevé — réception confirmée",
-    inProgress: "Projets en cours",
-    preparationTitle: "Projets en préparation",
-    "in-progress": "En cours — achèvement à confirmer",
-    preparation: "En préparation",
-    "group-reference": "Référence internationale du groupe",
-    completedIntro: "Projets dont l’achèvement est documenté.",
-    inProgressIntro: "Projets annoncés comme engagés ; leur avancement doit être actualisé.",
-    preparationIntro: "Projets annoncés, structurés ou en phase de démarches. Ils ne sont pas présentés comme des réalisations achevées.",
-    emptyCompleted: "Aucun projet achevé en Côte d’Ivoire n’est actuellement publié avec une preuve de réception ou d’achèvement vérifiable.",
-    localTitle: "Projets et initiatives en Côte d’Ivoire",
-    groupTitle: "Références internationales du groupe",
-    groupIntro: "Ces références illustrent l’expérience internationale présentée par le groupe. Elles ne sont pas des projets exécutés par la filiale ivoirienne.",
-    source: "Source",
-  },
-  en: {
-    completed: "Completed — handover confirmed",
-    inProgress: "Projects in progress",
-    preparationTitle: "Projects in preparation",
-    "in-progress": "In progress — completion to be confirmed",
-    preparation: "In preparation",
-    "group-reference": "International group reference",
-    completedIntro: "Projects with documented completion.",
-    inProgressIntro: "Projects reported as underway; progress needs to be updated.",
-    preparationIntro: "Announced, structured or administrative-stage projects. They are not presented as completed achievements.",
-    emptyCompleted: "No completed Côte d’Ivoire project is currently published with verifiable handover or completion evidence.",
-    localTitle: "Projects and initiatives in Côte d’Ivoire",
-    groupTitle: "The group’s international references",
-    groupIntro: "These references illustrate the group’s international experience. They are not projects attributed to the Ivorian subsidiary.",
-    source: "Source",
-  },
-};
-
-function ProjectImageSlider({ images = [], title }) {
+function ProjectImageSlider({ images, title }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const hasMultipleImages = images.length > 1;
-  const shouldReduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!hasMultipleImages || shouldReduceMotion) return undefined;
-    const intervalId = setInterval(() => {
-      setCurrentIndex((index) => (index === images.length - 1 ? 0 : index + 1));
-    }, 3500);
-    return () => clearInterval(intervalId);
-  }, [hasMultipleImages, images.length, shouldReduceMotion]);
+    if (!hasMultipleImages) return undefined;
+    const timer = window.setInterval(() => {
+      setCurrentIndex((index) => (index + 1) % images.length);
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [hasMultipleImages, images.length]);
 
-  const previous = () => setCurrentIndex((index) => (index === 0 ? images.length - 1 : index - 1));
-  const next = () => setCurrentIndex((index) => (index === images.length - 1 ? 0 : index + 1));
-
-  if (!images.length) {
-    return (
-      <div className="grid aspect-[4/3] place-items-center bg-gradient-to-br from-[#10283b] via-[#1d4054] to-[#b38b48] p-8 text-center text-white">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-[.25em] text-white/70">90 Sterling Road · Côte d’Ivoire</span>
-          <p className="mt-3 text-2xl font-semibold">{title}</p>
-        </div>
-      </div>
-    );
-  }
+  const previous = () => setCurrentIndex((index) => (index - 1 + images.length) % images.length);
+  const next = () => setCurrentIndex((index) => (index + 1) % images.length);
 
   return (
-    <div className="relative overflow-hidden">
-      <AnimatePresence mode="wait">
-        <motion.img
-          key={`${title}-${currentIndex}`}
-          src={images[currentIndex]}
-          alt={title}
-          initial={shouldReduceMotion ? false : { opacity: 0, x: 50 }}
-          animate={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
-          exit={shouldReduceMotion ? undefined : { opacity: 0, x: -50 }}
-          transition={{ duration: 0.45 }}
-          drag={hasMultipleImages ? "x" : false}
-          dragConstraints={{ left: 0, right: 0 }}
-          onDragEnd={(_, info) => {
-            if (info.offset.x < -70) next();
-            if (info.offset.x > 70) previous();
-          }}
-          className="aspect-[4/3] w-full object-cover"
-        />
-      </AnimatePresence>
-      {hasMultipleImages && (
+    <div className="relative overflow-hidden bg-slate-100">
+      {images.length > 0 ? (
         <>
-          <button type="button" onClick={previous} aria-label="Previous image" className="absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white"><ChevronLeft size={18} /></button>
-          <button type="button" onClick={next} aria-label="Next image" className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white"><ChevronRight size={18} /></button>
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={`${title}-${currentIndex}`}
+              src={images[currentIndex]}
+              alt={title}
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reduceMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.35 }}
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </AnimatePresence>
+          {hasMultipleImages && (
+            <>
+              <button type="button" onClick={previous} aria-label="Image précédente" className="absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white"><ChevronLeft size={18} /></button>
+              <button type="button" onClick={next} aria-label="Image suivante" className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white"><ChevronRight size={18} /></button>
+            </>
+          )}
         </>
+      ) : (
+        <div className="flex aspect-[16/10] items-center justify-center bg-gradient-to-br from-[#10283a] to-[#31556a] px-8 text-center text-white">
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-white/75">90 Sterling Road · Côte d’Ivoire</span>
+        </div>
       )}
     </div>
   );
 }
 
-function ProjectCard({ project, language, labels }) {
+const statusStyles = {
+  completed: "bg-emerald-50 text-emerald-800 ring-emerald-200",
+  "in-progress": "bg-blue-50 text-blue-800 ring-blue-200",
+  preparation: "bg-amber-50 text-amber-800 ring-amber-200",
+  "to-confirm": "bg-slate-100 text-slate-700 ring-slate-200",
+  "group-reference": "bg-slate-100 text-slate-700 ring-slate-200",
+};
+
+function ProjectCard({ project, language, groupReference = false }) {
+  const labels = {
+    completed: language === "fr" ? "Achevé" : "Completed",
+    "in-progress": language === "fr" ? "En cours" : "In progress",
+    preparation: language === "fr" ? "En préparation" : "In preparation",
+    "to-confirm": language === "fr" ? "Statut à confirmer" : "Status to be confirmed",
+    "group-reference": language === "fr" ? "Référence du groupe" : "Group reference",
+  };
   return (
-    <motion.article layout initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
+    <motion.article layout initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
       <ProjectImageSlider images={project.images ?? (project.image ? [project.image] : [])} title={project.title} />
       <div className="p-6">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="rounded-full bg-sand px-3 py-1 text-xs font-bold text-ink">{project.category}</span>
-          <span className="rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-700">{labels[project.status]}</span>
+          <span className={`rounded-full px-3 py-1 text-xs font-bold ring-1 ring-inset ${statusStyles[project.status] ?? statusStyles["to-confirm"]}`}>{labels[project.status] ?? labels["to-confirm"]}</span>
         </div>
-        <h3 className="mt-5 text-xl font-bold leading-snug">{project.title}</h3>
-        <p className="mt-3 flex items-start gap-2 text-sm text-slate-500"><MapPin size={15} className="mt-0.5 shrink-0" />{project.location}</p>
+        <h3 className="mt-5 text-xl font-bold leading-snug text-ink">{project.title}</h3>
+        <p className="mt-3 flex items-center gap-2 text-sm text-slate-500"><MapPin size={15} />{project.location}</p>
         <p className="mt-4 text-sm leading-7 text-slate-600">{project.text}</p>
-        {project.statusNote && <p className="mt-4 rounded-xl bg-sand/70 p-4 text-sm leading-6 text-slate-700">{project.statusNote}</p>}
-        <p className="mt-4 text-sm font-bold text-ink">{project.amount}</p>
-        {project.source && <p className="mt-4 text-xs leading-5 text-slate-500">{labels.source} : {project.source}</p>}
-        {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-ink underline decoration-gold underline-offset-4">{language === "fr" ? "Consulter la source" : "View source"} <ExternalLink size={14} /></a>}
+        {project.statusNote && <p className="mt-4 rounded-xl bg-slate-50 p-3 text-xs leading-6 text-slate-600">{project.statusNote}</p>}
+        {project.amount && <p className="mt-4 text-sm font-bold text-ink">{project.amount}</p>}
+        {project.source && <p className="mt-3 text-xs text-slate-500">{language === "fr" ? "Source :" : "Source:"} {project.source}</p>}
+        {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-ink underline decoration-gold underline-offset-4 hover:text-gold">{language === "fr" ? "Consulter la source" : "View source"} <ExternalLink size={14} /></a>}
       </div>
     </motion.article>
   );
@@ -123,57 +92,82 @@ function ProjectCard({ project, language, labels }) {
 
 export default function Projects() {
   const { language } = useLanguage();
-  const copy = uiTranslations[language].projectsPage;
   const { projects } = getSiteContent(language);
-  const labels = statusLabels[language];
   const localProjects = projects.filter((project) => project.status !== "group-reference");
   const groupProjects = projects.filter((project) => project.status === "group-reference");
-  const completed = localProjects.filter((project) => project.status === "completed");
-  const inProgress = localProjects.filter((project) => project.status === "in-progress");
-  const preparation = localProjects.filter((project) => project.status === "preparation");
-
-  const renderSection = (title, intro, items, emptyText) => (
-    <section className="mt-16">
-      <SectionHeading eyebrow={language === "fr" ? "Côte d’Ivoire" : "Côte d’Ivoire"} title={title} text={intro} />
-      {items.length ? (
-        <div className="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {items.map((project) => <ProjectCard key={project.title} project={project} language={language} labels={labels} />)}
-        </div>
-      ) : (
-        <p className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-sm leading-7 text-slate-600">{emptyText}</p>
-      )}
-    </section>
-  );
+  const sections = [
+    {
+      key: "completed",
+      title: language === "fr" ? "Projets achevés" : "Completed projects",
+      intro: language === "fr" ? "Projets dont l’achèvement et la réception sont confirmés." : "Projects whose completion and handover are confirmed.",
+    },
+    {
+      key: "in-progress",
+      title: language === "fr" ? "Projets en cours" : "Projects in progress",
+      intro: language === "fr" ? "Opérations dont l’exécution est actuellement confirmée." : "Projects with currently confirmed execution.",
+    },
+    {
+      key: "preparation",
+      title: language === "fr" ? "Projets en préparation" : "Projects in preparation",
+      intro: language === "fr" ? "Initiatives annoncées, en structuration ou en phase de préparation contractuelle." : "Announced initiatives under structuring or contractual preparation.",
+    },
+    {
+      key: "to-confirm",
+      title: language === "fr" ? "Statut à confirmer" : "Status to be confirmed",
+      intro: language === "fr" ? "Références pour lesquelles le calendrier communiqué est arrivé à échéance ou dont la situation doit être actualisée." : "References whose reported schedule has elapsed or whose current status needs an update.",
+    },
+  ];
 
   return (
     <>
       <Helmet>
-        <title>{language === "fr" ? "Projets en Côte d’Ivoire | 90 Sterling Road Inc." : "Projects in Côte d’Ivoire | 90 Sterling Road Inc."}</title>
-        <meta name="description" content={language === "fr" ? "Projets et initiatives de 90 Sterling Road en Côte d’Ivoire, avec un statut transparent : achevé, en cours ou en préparation." : "90 Sterling Road projects and initiatives in Côte d’Ivoire, with transparent completed, in-progress and preparation statuses."} />
+        <title>{language === "fr" ? "Projets en Côte d’Ivoire et références du groupe | 90 Sterling Road" : "Projects in Côte d’Ivoire and group references | 90 Sterling Road"}</title>
+        <meta name="description" content={language === "fr" ? "Découvrez les projets et initiatives de 90 Sterling Road Inc. Côte d’Ivoire, classés selon leur statut réel, ainsi que les références internationales du groupe." : "Explore 90 Sterling Road Inc. Côte d’Ivoire projects and initiatives, classified by verified status, alongside the group's international references."} />
         <link rel="canonical" href="https://90-sterling.vercel.app/projects" />
       </Helmet>
       <main className="pt-20">
-        <section className="relative isolate overflow-hidden bg-ink text-white">
-          <div className="absolute inset-0"><img src={manwork} alt="" className="h-full w-full object-cover opacity-35" /><div className="absolute inset-0 bg-gradient-to-r from-[#071926]/95 via-[#071926]/80 to-[#071926]/55" /></div>
-          <div className="container-page relative z-10 flex min-h-[520px] items-end pb-16 pt-36">
-            <div className="max-w-3xl">
-              <p className="eyebrow">{copy.eyebrow}</p>
-              <h1 className="mt-4 text-5xl font-semibold leading-tight sm:text-6xl">{copy.title}</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">{copy.text}</p>
-            </div>
+        <section className="bg-ink py-24 text-white">
+          <div className="container-page">
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold">{language === "fr" ? "Notre présence en Côte d’Ivoire" : "Our presence in Côte d’Ivoire"}</p>
+            <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight sm:text-6xl">{language === "fr" ? "Des projets au service du développement local." : "Projects supporting local development."}</h1>
+            <p className="mt-7 max-w-3xl text-lg leading-8 text-white/70">{language === "fr" ? "Cette page met d’abord en lumière les initiatives et références de 90 Sterling Road Inc. Côte d’Ivoire. Chaque projet est présenté selon son niveau d’avancement, sans confondre annonce, préparation et réalisation achevée." : "This page first highlights the initiatives and references of 90 Sterling Road Inc. Côte d’Ivoire. Each project is presented according to its stage, distinguishing announcements, preparation and completed work."}</p>
           </div>
         </section>
-        <div className="container-page py-20">
-          {renderSection(labels.completed, labels.completedIntro, completed, labels.emptyCompleted)}
-          {renderSection(labels.inProgress, labels.inProgressIntro, inProgress, language === "fr" ? "Aucun projet n’est actuellement classé dans cette catégorie." : "No projects are currently listed in this category.")}
-          {renderSection(labels.preparationTitle, labels.preparationIntro, preparation, language === "fr" ? "Aucun projet n’est actuellement classé dans cette catégorie." : "No projects are currently listed in this category.")}
-          <section className="mt-24 border-t border-slate-200 pt-16">
-            <SectionHeading eyebrow={language === "fr" ? "Expérience du groupe" : "Group experience"} title={labels.groupTitle} text={labels.groupIntro} />
-            <div className="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {groupProjects.map((project) => <ProjectCard key={project.title} project={project} language={language} labels={labels} />)}
+
+        <section className="py-20">
+          <div className="container-page">
+            <SectionHeading eyebrow={language === "fr" ? "Projets ivoiriens" : "Ivorian projects"} title={language === "fr" ? "Les initiatives de 90 Sterling Road en Côte d’Ivoire" : "90 Sterling Road initiatives in Côte d’Ivoire"} text={language === "fr" ? "Les informations publiées sont accompagnées de leur source lorsque celle-ci est disponible. Un statut non confirmé est explicitement signalé." : "Published information is accompanied by its source where available. Unconfirmed status is explicitly identified."} />
+            <div className="mt-14 space-y-16">
+              {sections.map((section) => {
+                const items = localProjects.filter((project) => project.status === section.key);
+                if (!items.length) return null;
+                return (
+                  <section key={section.key}>
+                    <div className="mb-7 border-b border-slate-200 pb-5">
+                      <h2 className="text-2xl font-bold text-ink">{section.title}</h2>
+                      <p className="mt-2 text-sm leading-6 text-slate-500">{section.intro}</p>
+                    </div>
+                    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                      {items.map((project) => <ProjectCard key={project.title} project={project} language={language} />)}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
+            {localProjects.length === 0 && <p className="mt-10 text-slate-600">{language === "fr" ? "Aucun projet ivoirien n’est actuellement renseigné." : "No Ivorian projects are currently listed."}</p>}
+          </div>
+        </section>
+
+        {groupProjects.length > 0 && (
+          <section className="bg-sand py-20">
+            <div className="container-page">
+              <SectionHeading eyebrow={language === "fr" ? "Réseau international" : "International network"} title={language === "fr" ? "Références du groupe aux États-Unis" : "Group references in the United States"} text={language === "fr" ? "Ces références internationales sont présentées séparément. Elles ne sont pas attribuées automatiquement à la société ivoirienne." : "These international references are presented separately and are not automatically attributed to the Ivorian entity."} />
+              <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {groupProjects.map((project) => <ProjectCard key={project.title} project={project} language={language} groupReference />)}
+              </div>
             </div>
           </section>
-        </div>
+        )}
       </main>
     </>
   );
