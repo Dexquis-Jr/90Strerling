@@ -45,7 +45,7 @@ export const uiTranslations = {
       projects: "Projets de référence",
       projectsTitle: "Des réalisations qui créent un impact durable.",
       projectsText:
-        "Une sélection de projets d’infrastructures, de transport, d’énergie et d’aménagement présentés dans notre dossier institutionnel.",
+        "Découvrez en priorité les initiatives en Côte d’Ivoire, classées selon leur statut : achevées, en cours, en préparation ou à confirmer. Les références du groupe américain sont présentées dans une rubrique distincte.",
       vision: "Notre vision",
       visionTitle:
         "Faire de l’infrastructure un moteur de croissance et de dignité.",
@@ -195,7 +195,7 @@ export const uiTranslations = {
       projects: "Reference projects",
       projectsTitle: "Deliveries that create lasting impact.",
       projectsText:
-        "A selection of infrastructure, transport, energy and development projects presented in our institutional dossier.",
+        "Explore our initiatives in Côte d’Ivoire first, classified by status: completed, in progress, in preparation or to be confirmed. The US group’s references are shown separately.",
       vision: "Our vision",
       visionTitle: "Making infrastructure a driver of growth and dignity.",
       visionText:
