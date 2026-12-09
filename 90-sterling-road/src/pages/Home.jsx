@@ -57,15 +57,15 @@ export default function Home() {
   const slides = [
     {
       image: potologo,
-      eyebrow: language === "fr" ? "Projets premium" : "Premium projects",
+      eyebrow: language === "fr" ? "Ancrage ivoirien" : "Ivorian roots",
       title:
         language === "fr"
-          ? "Des espaces conçus pour inspirer"
-          : "Spaces designed to inspire",
+          ? "Des infrastructures au service des territoires"
+          : "Infrastructure serving local communities",
       text:
         language === "fr"
-          ? "Des réalisations pensées pour allier élégance, fonctionnalité et durabilité."
-          : "Thoughtful creations blending elegance, functionality, and lasting value.",
+          ? "Une présence en Côte d’Ivoire tournée vers l’énergie, les équipements collectifs et le développement territorial."
+          : "A Côte d’Ivoire presence focused on energy, public facilities and regional development.",
     },
     {
       image: menwork,
@@ -81,15 +81,15 @@ export default function Home() {
     },
     {
       image: imghome,
-      eyebrow: language === "fr" ? "Vision globale" : "Complete vision",
+      eyebrow: language === "fr" ? "Réseau international" : "International network",
       title:
         language === "fr"
-          ? "Le luxe discret au cœur du projet"
-          : "Quiet luxury at the heart of every project",
+          ? "Une expertise locale ouverte sur le monde"
+          : "Local expertise with an international outlook",
       text:
         language === "fr"
-          ? "Du concept à la livraison, chaque détail est pensé pour refléter votre style unique."
-          : "From concept to delivery, every detail is shaped to reflect your unique style.",
+          ? "La société ivoirienne s’appuie sur un réseau de partenaires et sur l’expérience internationale du groupe."
+          : "The Ivorian company draws on a partner network and the group’s international experience.",
     },
   ];
 
