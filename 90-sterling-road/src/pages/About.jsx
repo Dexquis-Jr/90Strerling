@@ -19,12 +19,12 @@ export default function About() {
       eyebrow: language === "fr" ? "Notre histoire" : "Our story",
       title:
         language === "fr"
-          ? "Une vision bâtie autour de l’excellence"
-          : "A vision built on excellence",
+          ? "Une société ivoirienne tournée vers l’action"
+          : "An Ivorian company focused on delivery",
       text:
         language === "fr"
-          ? "Nous concevons des projets ambitieux, pensés pour durer et inspirer les générations futures."
-          : "We create ambitious projects designed to last and inspire future generations.",
+          ? "Depuis Abidjan, 90 Sterling Road Inc. Côte d’Ivoire porte des initiatives dans les infrastructures, l’énergie et le développement territorial."
+          : "Based in Abidjan, 90 Sterling Road Inc. Côte d’Ivoire advances initiatives in infrastructure, energy and regional development.",
     },
     {
       image: Beton,
