@@ -153,8 +153,8 @@ export default function About() {
               </p>
               <p>
                 {language === "fr"
-                  ? "Notre vision pour l’Afrique est liée à l’amélioration des infrastructures, à la création d’emplois, à l’accès aux services essentiels et à la croissance économique durable."
-                  : "Our vision for Africa is linked to improved infrastructure, job creation, access to essential services and sustainable economic growth."}
+                  ? "Le groupe basé aux États-Unis constitue l’arrière-plan international de cette implantation. Ses références à l’étranger sont présentées séparément et ne sont pas attribuées à la société ivoirienne."
+                  : "The group based in the United States provides the international context for this local presence. Its overseas references are presented separately and are not attributed to the Ivorian company."}
               </p>
             </div>
           </div>
