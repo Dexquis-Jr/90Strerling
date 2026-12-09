@@ -419,19 +419,26 @@ export default function Home() {
                   }
                   className="group overflow-hidden rounded-2xl bg-white/5"
                 >
-                  <motion.img
-                    src={project.image}
-                    alt={project.title}
-                    whileHover={
-                      shouldReduceMotion ? undefined : { scale: 1.05 }
-                    }
-                    transition={{ duration: 0.5 }}
-                    className="aspect-[4/3] w-full object-cover grayscale transition duration-700 group-hover:grayscale-0"
-                  />
+                  {project.image ? (
+                    <motion.img
+                      src={project.image}
+                      alt={project.title}
+                      whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                      transition={{ duration: 0.5 }}
+                      className="aspect-[4/3] w-full object-cover"
+                    />
+                  ) : (
+                    <div className="grid aspect-[4/3] place-items-center bg-gradient-to-br from-[#10283b] via-[#1d4054] to-[#b38b48] p-6 text-center text-white">
+                      <span className="text-xl font-semibold">{project.title}</span>
+                    </div>
+                  )}
                   <div className="p-6 glas">
-                    <p className="text-xs font-bold uppercase tracking-widest text-gold">
-                      {project.category}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-xs font-bold uppercase tracking-widest text-gold">{project.category}</p>
+                      <span className="rounded-full bg-sand px-2 py-1 text-[10px] font-semibold text-ink">
+                        {project.status === "in-progress" ? (language === "fr" ? "En cours" : "In progress") : (language === "fr" ? "En préparation" : "In preparation")}
+                      </span>
+                    </div>
                     <h3 className="mt-3 text-xl font-bold leading-snug text-ink">
                       {project.title}
                     </h3>
