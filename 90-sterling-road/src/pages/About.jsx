@@ -158,6 +158,21 @@ export default function About() {
               </p>
             </div>
           </div>
+          <div className="container-page mt-16">
+            <div className="rounded-3xl border border-slate-200 bg-white p-8 md:p-10">
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
+                {language === "fr" ? "Un réseau international en appui" : "Supported by an international network"}
+              </p>
+              <h2 className="mt-4 text-2xl font-bold text-ink">
+                {language === "fr" ? "Le groupe américain 90 Sterling Road" : "The US-based 90 Sterling Road group"}
+              </h2>
+              <p className="mt-4 max-w-4xl text-sm leading-7 text-slate-600">
+                {language === "fr"
+                  ? "La société ivoirienne s’inscrit dans l’environnement international de 90 Sterling Road aux États-Unis. Cette dimension apporte un réseau de partenaires et des références internationales complémentaires. La priorité de cette présentation reste toutefois l’entité ivoirienne, ses activités et ses projets en Côte d’Ivoire."
+                  : "The Ivorian company is part of the wider 90 Sterling Road environment in the United States. This international dimension brings a network of partners and complementary international references. This presentation nevertheless prioritizes the Ivorian entity, its activities and its projects in Côte d’Ivoire."}
+              </p>
+            </div>
+          </div>
         </section>
         <section className="bg-sand py-24">
           <div className="container-page">
